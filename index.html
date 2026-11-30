@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS re:Invent Mysuru — Attendee Badge</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient background depth (cream tonal gradients, faint dot grid, oversized geometry, abstract curve) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="bg-dots"></div>
+    <svg class="bg-curves" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
+      <path d="M-80 760C280 560 540 820 920 560C1180 380 1320 180 1520 80" stroke="rgba(17,18,20,0.04)" stroke-width="1.5"/>
+      <path d="M-40 210C310 340 610 110 980 260C1220 355 1350 240 1500 170" stroke="rgba(157,78,221,0.055)" stroke-width="1.5"/>
+    </svg>
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+  </div>
+
+  <div class="page-shell">
+    <!-- Minimal Header -->
+    <header class="site-header">
+      <a href="#top" id="brandHomeLink" class="brand-logo" aria-label="AWS re:Invent Mysuru">
+        <svg class="aws-svg" viewBox="0 0 84 50" width="62" height="37" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <text x="2" y="25" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="27" letter-spacing="-1" fill="#111214">aws</text>
+          <path d="M5 33.5C19 42.5 42 43.5 60 35.5" stroke="#FF9900" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M55.5 32.5L63.5 34.2L60.2 41.2" stroke="#FF9900" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <div class="header-meta">
+        <span class="meta-event">re<span class="accent-colon">:</span>Invent</span>
+        <span class="meta-location">Mysuru</span>
+      </div>
+    </header>
+
+    <main id="top" class="stage">
+      <!-- LEFT COLUMN: Morphs smoothly in-place between Hero and Badge Controls -->
+      <div class="left-panel">
+        <!-- Initial Hero State -->
+        <section id="heroPanel" class="panel panel-active" aria-labelledby="heroTitle">
+          <h1 id="heroTitle" class="hero-title">
+            <span class="title-kicker">SEE YOU AT</span>
+            <span class="title-main">re<span class="accent-colon">:</span>Invent</span>
+          </h1>
+
+          <div class="accent-rule" aria-hidden="true"></div>
+
+          <h2 class="hero-subtitle">Create your attendee badge</h2>
+          <p class="hero-text">
+            Add your photo and create your Watch &amp; Build Party badge.
+          </p>
+
+          <div class="cta-row">
+            <button id="startBadgeBtn" type="button" class="btn btn-cta">
+              <span>CREATE MY BADGE</span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- In-Place Creation State -->
+        <section id="creatorPanel" class="panel" hidden aria-labelledby="creatorTitle">
+          <button id="backToHeroBtn" type="button" class="back-link">
+            ← Back
+          </button>
+
+          <h2 id="creatorTitle" class="creator-title">UPLOAD YOUR PHOTO</h2>
+          <div class="accent-rule accent-rule-sm" aria-hidden="true"></div>
+
+          <input
+            id="photoInput"
+            type="file"
+            accept="image/*"
+            hidden
+          />
+
+          <div class="creator-actions">
+            <button id="uploadBtn" type="button" class="btn btn-cta">
+              Upload Photo
+            </button>
+          </div>
+
+          <div id="adjustControls" class="adjust-controls" hidden>
+            <p class="hint">Drag directly on the photo area of the badge to reposition.</p>
+
+            <div class="zoom-control">
+              <label for="zoomRange">Zoom</label>
+              <input
+                id="zoomRange"
+                type="range"
+                min="1"
+                max="3"
+                step="0.01"
+                value="1"
+              />
+              <span id="zoomValue" class="zoom-value">1.00x</span>
+            </div>
+
+            <div class="action-stack">
+              <button id="generateBtn" type="button" class="btn btn-cta">
+                <span>Generate Badge</span>
+                <span class="cta-arrow" aria-hidden="true">→</span>
+              </button>
+              <button id="downloadBtn" type="button" class="btn btn-success" hidden>
+                <span>Download Badge</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+              <button id="changePhotoBtn" type="button" class="btn btn-ghost">
+                Change Photo
+              </button>
+            </div>
+          </div>
+
+          <p id="errorMsg" class="error-msg" role="alert" hidden></p>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Physical Event Badge Visual (always live Canvas) -->
+      <div class="right-visual">
+        <span class="geo geo-yellow-tri" aria-hidden="true"></span>
+        <span class="geo geo-purple-box" aria-hidden="true">
+          <span class="geo-inner-bar"></span>
+        </span>
+        <span class="geo geo-orange-box" aria-hidden="true">
+          <span class="geo-dots">
+            <span></span><span></span><span></span>
+          </span>
+        </span>
+        <span class="geo geo-green-box" aria-hidden="true">
+          <span class="geo-dot"></span>
+        </span>
+
+        <div class="badge-physical">
+          <canvas id="badgeCanvas" width="1122" height="1402" aria-label="AWS re:Invent Mysuru attendee badge preview"></canvas>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
