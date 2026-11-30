@@ -109,8 +109,11 @@ body {
   text-decoration: none;
 }
 
-.aws-svg {
+.aws-logo {
   display: block;
+  width: 62px;
+  height: auto;
+  mix-blend-mode: multiply;
 }
 
 .header-meta {
